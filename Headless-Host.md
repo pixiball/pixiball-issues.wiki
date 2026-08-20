@@ -3,7 +3,7 @@ The headless room host is useful if you want to run an unmanned pixiball host on
 It doesn't draw or play any sounds which makes it a lot more lightweight.
 It is only controllable through a javascript API.
 
-You can load the headless host [here](https://pixiball.com/headless)
+You can load the headless host [here](https://www.pixiball.com/headless)
 
 # Connectivity warning
 
@@ -19,7 +19,7 @@ When pixiball headless host is done loading it will set `window.HBInit` and call
 ### `HBInit(roomConfig : RoomConfigObject) : RoomObject`
 Use this function to initialize the room, it returns the room object used to control the room.
 
-After calling this function a recaptcha challenge will appear, after passing the recaptcha the room link will appear on the page.
+After calling this function a captcha challenge (Cloudflare Turnstile) will appear, after passing it the room link will appear on the page.
 
 Example:
 ```js
@@ -68,7 +68,7 @@ If true the room will appear in the room list.
 ### `geo : {"code": string, "lat" : float, "lon" : float}`
 GeoLocation override for the room.
 ### `token : String`
-Can be used to skip the recaptcha by setting it to a token that can be obtained [here](https://www.pixiball.com/headlesstoken)
+Can be used to skip the captcha by setting it to a Turnstile token that can be obtained [here](https://www.pixiball.com/headlesstoken)
 
 These tokens will expire after a few minutes.
 
@@ -264,7 +264,7 @@ Changes the password of the room, if pass is null the password will be cleared.
 ### `setRequireRecaptcha`
 `setRequireRecaptcha(required : bool) : void`
 
-Activates or deactivates the recaptcha requirement to join the room.
+Activates or deactivates the captcha (Cloudflare Turnstile) requirement to join the room. The method keeps its HaxBall name for script compatibility.
 
 
 
